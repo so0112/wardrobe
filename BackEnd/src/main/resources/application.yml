@@ -1,8 +1,9 @@
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/wardrobe
-    username: postgres
-    password: password
+    # Railway PostgreSQL 환경변수 자동 주입 (로컬은 기본값 사용)
+    url: jdbc:postgresql://${PGHOST:localhost}:${PGPORT:5432}/${PGDATABASE:wardrobe}
+    username: ${PGUSER:postgres}
+    password: ${PGPASSWORD:password}
     driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
@@ -14,12 +15,16 @@ spring:
         format_sql: true
 
 server:
-  port: 8080
+  port: ${PORT:8080}
 
 jwt:
-  # Base64 인코딩된 시크릿 키 (운영 환경에서는 반드시 교체할 것)
-  secret: d2FyZHJvYmUtand0LXNlY3JldC1rZXktbXVzdC1iZS1hdC1sZWFzdC0yNTYtYml0cy1sb25n
-  expiration: 86400000  # 24시간 (ms)
+  # 운영 환경에서는 반드시 JWT_SECRET 환경변수로 교체할 것
+  secret: ${JWT_SECRET:d2FyZHJvYmUtand0LXNlY3JldC1rZXktbXVzdC1iZS1hdC1sZWFzdC0yNTYtYml0cy1sb25n}
+  expiration: ${JWT_EXPIRATION:86400000}
+
+cors:
+  # Vercel 배포 후 실제 도메인으로 교체 (쉼표 구분 가능)
+  allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000}
 
 springdoc:
   api-docs:
