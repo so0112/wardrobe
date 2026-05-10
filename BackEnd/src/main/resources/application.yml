@@ -1,23 +1,22 @@
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/wardrobe
-    username: postgres
-    password: password
-    driver-class-name: org.postgresql.Driver
+    url: jdbc:sqlserver://localhost:1433;databaseName=erp;encrypt=true;trustServerCertificate=true
+    username: sa
+    password: yourPassword
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
   jpa:
     hibernate:
       ddl-auto: update
     show-sql: true
     properties:
       hibernate:
-        dialect: org.hibernate.dialect.PostgreSQLDialect
+        dialect: org.hibernate.dialect.SQLServerDialect
         format_sql: true
 
 server:
   port: 8080
 
 jwt:
-  # Base64 인코딩된 시크릿 키 (운영 환경에서는 반드시 교체할 것)
   secret: d2FyZHJvYmUtand0LXNlY3JldC1rZXktbXVzdC1iZS1hdC1sZWFzdC0yNTYtYml0cy1sb25n
   expiration: 86400000  # 24시간 (ms)
 
