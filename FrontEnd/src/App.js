@@ -6,6 +6,7 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import Wardrobe from './pages/Wardrobe';
 import Inventory from './pages/Inventory';
+import Outfits from './pages/Outfits';
 import ProtectedRoute from './components/ProtectedRoute';
 
 const queryClient = new QueryClient({
@@ -25,6 +26,14 @@ function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/inventory" element={<Inventory />} />
+          <Route
+            path="/outfits"
+            element={
+              <ProtectedRoute>
+                <Outfits />
+              </ProtectedRoute>
+            }
+          />
           <Route
             path="/"
             element={
